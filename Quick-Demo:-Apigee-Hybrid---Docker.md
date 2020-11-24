@@ -7,7 +7,7 @@
 
 ### Set environment
 ```
-VERSION=1.3.0-rc.1
+VERSION=1.3.0
 OS=macos # or 'linux'
 ORG=myorg
 ENV=test
