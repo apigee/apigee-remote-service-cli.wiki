@@ -8,6 +8,8 @@ VERSION=1.3.0
 OS=macos # or 'linux'
 ORG=myorg
 ENV=test
+USER=myusername
+PASS=mypassword
 API_KEY=myapikey
 ARSC=$(pwd)
 ```
@@ -18,7 +20,7 @@ wget "https://github.com/apigee/apigee-remote-service-cli/releases/download/v${V
 
 tar xfz apigee-remote-service-cli_${VERSION}_${OS}_64-bit.tar.gz
 
-${ARSC}/apigee-remote-service-cli provision --organization ${ORG} --environment ${ENV} --legacy --force-proxy-install > ${ARSC}/config.yaml
+${ARSC}/apigee-remote-service-cli provision --legacy --organization ${ORG} --environment ${ENV} --username ${USER} --password ${PASS} --force-proxy-install > ${ARSC}/config.yaml
 
 ```
 
