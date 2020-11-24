@@ -38,5 +38,5 @@ docker run --rm -d -p 5000:5000 -p 5001:5001 --net apigee --name envoy-adapter -
 
 docker run --rm -d -p 8080:8080 --net apigee --name httpbin-proxy -v ${ARSC}/samples/envoy-config.yaml:/config.yaml:Z getenvoy/envoy:stable -c config.yaml
 
-curl localhost:8080/headers -Hhost:httpbin.org -Hx-api-key:${API_KEY}
+curl -i localhost:8080/headers -Hhost:httpbin.org -Hx-api-key:${API_KEY}
 ```
