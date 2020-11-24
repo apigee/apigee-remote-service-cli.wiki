@@ -30,7 +30,7 @@ ${ARSC}/apigee-remote-service-cli samples create --config ${ARSC}/config.yaml --
 
 docker network create apigee
 
-docker run --rm -d -p 5000:5000 -p 5001:5001 --net apigee --name envoy-adapter -v ${ARSC}/config.yaml:/config.yaml:Z google/apigee-envoy-adapter:v1.3.0-rc.1 -l debug
+docker run --rm -d -p 5000:5000 -p 5001:5001 --net apigee --name envoy-adapter -v ${ARSC}/config.yaml:/config.yaml:Z google/apigee-envoy-adapter:v${VERSION} -l debug
 
 docker run --rm -d -p 8080:8080 --net apigee --name httpbin-proxy -v ${ARSC}/samples/envoy-config.yaml:/config.yaml:Z getenvoy/envoy:stable -c config.yaml
 
