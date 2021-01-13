@@ -6,11 +6,11 @@ to be!
 
 ## Apigee Envoy Adapter Docs
 
-* [Concepts](https://docs.apigee.com/api-platform/envoy-adapter/concepts)
-* [Getting Started](https://docs.apigee.com/api-platform/envoy-adapter/getting-started)
-* [Operations](https://docs.apigee.com/api-platform/envoy-adapter/operation)
-* [Reference](https://docs.apigee.com/api-platform/envoy-adapter/reference)
-* [Troubleshooting](https://docs.apigee.com/api-platform/envoy-adapter/troubleshooting)
+* [Concepts](https://cloud.google.com/apigee/docs/api-platform/envoy-adapter/v1.4.x/concepts)
+* [Getting Started](https://cloud.google.com/apigee/docs/api-platform/envoy-adapter/v1.4.x/getting-started)
+* [Operations](https://cloud.google.com/apigee/docs/api-platform/envoy-adapter/v1.4.x/operation)
+* [Reference](https://cloud.google.com/apigee/docs/api-platform/envoy-adapter/v1.4.x/reference)
+* [Troubleshooting](https://cloud.google.com/apigee/docs/api-platform/envoy-adapter/v1.4.x/troubleshooting)
 
 ## Envoy Quick Ref
 
