@@ -1,10 +1,10 @@
 In Envoy Adapter 1.5, we're adding the capability to use Envoy and Envoy Adapter for multiple Apigee environments - and it couldn't be much simpler. Here's a quick demo:
 
-1. Provision Envoy Adapter as usual. (Be sure you use --force to upgrade the installed proxy.)
+1. Provision Envoy Adapter as usual. (Be sure you use --force to upgrade any installed proxy.)
 
 2. Generate your sample file(s).
 
-3. Change your Envoy Adapter config file to set the `tenant`.`env_name` to "*" like so:
+3. Change your Envoy Adapter config file to set the `tenant`.`env_name` to `"*"` like so:
 
 ```
 data:
@@ -53,3 +53,5 @@ This change requires Envoy to send a value called `apigee_environment` in the `e
 That's it. Give it try.
 
 And see the [Envoy docs](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_authz_filter#per-route-configuration) for more information on per-route-configuration.
+
+Note: Once you've changed your `env_name` to `"*"`, you'll need to specify `--environment` if using your config for provisioning (eg. doing proxy upgrades) as the runtime api proxy must still be deployed to a specific Apigee environment.
