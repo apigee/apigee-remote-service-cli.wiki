@@ -1,7 +1,38 @@
-Since Envoy Adapter v1.3.0, the `jwt_provider_key` is available to be used to configure which claim the adapter will use for authorization. This is useful as Envoy can support multiple JWT claims and this can limit the adapter to a specific JWT provider. (If not provided, the Envoy Adapter will loop over all the provided claims.)
+Envoy can support multiple JWT providers concurrently and thus it can be useful to limit the Envoy Adapter to the specific one you wish to evaluate. (Without a limit, the Envoy Adapter will loop over all verified JWTs.)
 
-With native Envoy, the value of `jwt_provider_key` is defined as the value of field `payload_in_metadata` in the `jwt_authn` filter (see https://github.com/apigee/apigee-remote-service-cli/blob/60dc389aa49864cd8c71573e6b93218684b1ab3e/templates/envoy-1.16/envoy-config.yaml#L50). This can be assigned to any arbitrary value.
+Since Envoy Adapter v1.3.0, the `jwt_provider_key` option is available to select a specific JWT provider for Apigee authorization.
 
-With Istio, the `RequestAuthentication` CR is used to configure the `jwt_authn` filter for the sidecars which assigns the value of the `issuer` in the `JWTRule` as the `payload_in_metadata` name. Therefore, when using our default OAuth provider, it must be the URL of the `/token` endpoint in the `remote-service` API proxy.
+For native Envoy, the value for `jwt_provider_key` can simply match an arbitrary name from `payload_in_metadata` value in the `jwt_authn` filter. For example, here we have simply used `apigee`:
 
-To make the behavior consistent across Istio and native Envoy, our `samples create` command always use the `/token` endpoint URL in the Envoy configuration.
+```
+          - name: envoy.filters.http.jwt_authn
+            typed_config: 
+              "@type": type.googleapis.com/envoy.config.filter.http.jwt_authn.v2alpha.JwtAuthentication
+              providers:
+                sample:
+                  issuer: https://org-env.apigee.net/remote-token/token
+                  remote_jwks:
+                    http_uri:
+                      uri: https://org-env.apigee.net/remote-token/certs
+                      cluster: apigee-auth-service
+                  payload_in_metadata: apigee
+```
+
+For Istio, the `RequestAuthentication` CR is used to configure Envoy's `jwt_authn` filter. Istio automatically assigns the value of the `issuer` in the `JWTRule` as the `payload_in_metadata` name. In the following example, we would use `https://org-env.apigee.net/remote-token` as the `jwt_provider_key`:
+
+```
+apiVersion: security.istio.io/v1beta1
+kind: RequestAuthentication
+metadata:
+  name: apigee
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      managed-by: apigee
+  jwtRules:
+  - issuer: https://org-env.apigee.net/remote-token/token
+    jwksUri: https://org-env.apigee.net/remote-token/certs
+```
+
+Note: To make the behavior consistent across Istio and native Envoy, our `samples create` command always use the `/token` endpoint URL in our generated Envoy configuration.
