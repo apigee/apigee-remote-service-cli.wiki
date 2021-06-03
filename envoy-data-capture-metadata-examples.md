@@ -6,7 +6,7 @@ Lua Filter:
               inline_code: |
                 function envoy_on_request(request_handle)
                   metadata = request_handle:streamInfo():dynamicMetadata()
-                  metadata:set("envoy.filters.http.apigee.datacapture", "dc.test", "A test string.")
+                  metadata:set("envoy.filters.http.apigee.datacapture", "dc_test", "A test string.")
                 end
 ```
 
@@ -19,7 +19,7 @@ Header to Metadata:
                 - header: "Host"
                   on_header_present:
                     metadata_namespace: envoy.filters.http.apigee.datacapture
-                    key: dc.host
+                    key: dc_test
                     type: STRING
                   remove: false
 
